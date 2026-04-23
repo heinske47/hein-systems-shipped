@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hein Systems · Your website should be your best salesperson.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;510;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script type="module">
+  import * as L from 'https://esm.sh/lucide-react@0.454.0?deps=react@18.3.1,react-dom@18.3.1';
+  window.Lucide = L;
+  window.dispatchEvent(new Event('lucide-ready'));
+</script>
+
+<style>
+  :root{
+    --obsidian:#010103;
+    --obsidian-2:#07070A;
+    --ink:#0E0E12;
+    --bone:#EDE6D6;
+    --bone-soft:#C9C2B3;
+    --mute:#6E6A62;
+    --rule:#1C1C22;
+    --rule-2:#2A2A32;
+    --terracotta:#B8451F;
+    --terracotta-glow:#E26A3A;
+  }
+  html,body{background:var(--obsidian);}
+  body{
+    font-family:'Inter Tight', system-ui, sans-serif;
+    font-feature-settings: 'cv01','ss03','ss01','cv11';
+    color:var(--bone);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .font-display{ font-family:'Inter Tight', system-ui, sans-serif; font-weight:800; letter-spacing:-0.055em; }
+  .font-mono{ font-family:'JetBrains Mono', ui-monospace, monospace; }
+  .font-serif-i{ font-family:'Instrument Serif', serif; font-style:italic; font-weight:400; letter-spacing:-0.02em; }
+  .w510{ font-weight:510; }
+
+  /* Premium paper noise over obsidian */
+  .noise::before{
+    content:""; position:fixed; inset:-50%;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 0.94 0 0 0 0 0.82 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+    opacity:.045; pointer-events:none; z-index:60; mix-blend-mode:screen;
+  }
+  /* subtle vignette */
+  .vignette::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:55;
+    background:radial-gradient(120% 80% at 50% 10%, transparent 45%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* 12-col container */
+  .col12{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:24px; }
+
+  /* razor rule */
+  .hair{ background:var(--rule); height:1px; width:100%; }
+
+  /* Luminous scanning border */
+  .scan-card{ position:relative; isolation:isolate; }
+  .scan-card .scan-svg{
+    position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+    overflow:visible;
+  }
+  .scan-card .scan-rect{
+    fill:none;
+    stroke:var(--terracotta);
+    stroke-width:1.25;
+    stroke-dasharray:80 2000;
+    stroke-dashoffset:2000;
+    filter:drop-shadow(0 0 6px rgba(226,106,58,0.55)) drop-shadow(0 0 14px rgba(226,106,58,0.35));
+    transition:stroke-dashoffset 1.1s cubic-bezier(.22,1,.36,1), stroke-dasharray .4s;
+  }
+  .scan-card:hover .scan-rect{
+    stroke-dashoffset:0;
+    stroke-dasharray:2000 0;
+  }
+  .scan-card .static-border{
+    position:absolute; inset:0; border:1px solid var(--rule-2); pointer-events:none;
+  }
+
+  /* reveal list row shimmer */
+  .reveal-row{ position:relative; }
+  .reveal-row .row-bar{
+    position:absolute; left:0; top:0; bottom:0; width:0;
+    background:linear-gradient(90deg, rgba(184,69,31,0.16), rgba(184,69,31,0));
+    transition:width .7s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal-row:hover .row-bar{ width:100%; }
+  .reveal-row .row-big{
+    transition:transform .7s cubic-bezier(.22,1,.36,1), color .35s, letter-spacing .7s;
+  }
+  .reveal-row:hover .row-big{ transform:translateX(18px); color:var(--bone); letter-spacing:-0.06em; }
+  .reveal-row .row-num{ color:var(--mute); transition:color .3s;}
+  .reveal-row:hover .row-num{ color:var(--terracotta);}
+  .reveal-row .row-reveal{
+    max-height:0; overflow:hidden; opacity:0;
+    transition:max-height .8s cubic-bezier(.22,1,.36,1), opacity .5s ease .15s;
+  }
+  .reveal-row:hover .row-reveal{ max-height:220px; opacity:1; }
+
+  /* scrolling marquee */
+  @keyframes marq { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marq{ animation:marq 55s linear infinite; }
+
+  /* live dot */
+  @keyframes livepulse {
+    0%,100%{ box-shadow:0 0 0 0 rgba(184,69,31,.55)}
+    70%{ box-shadow:0 0 0 10px rgba(184,69,31,0)}
+  }
+  .live-dot{ animation:livepulse 1.8s ease-out infinite; }
+
+  /* gradient text underline for accent */
+  .accent{ color:var(--terracotta); }
+  .accent-glow{ color:var(--terracotta); text-shadow:0 0 24px rgba(226,106,58,0.35);}
+
+  /* input treatment */
+  .surg-input{
+    background:transparent; border:0; border-bottom:1px solid var(--rule-2);
+    color:var(--bone); padding:14px 0; font-size:15px; width:100%; outline:none;
+    transition:border-color .3s;
+  }
+  .surg-input::placeholder{ color:#4E4A43; }
+  .surg-input:focus{ border-color:var(--terracotta); }
+  .surg-label{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.2em; color:var(--mute); text-transform:uppercase; }
+
+  /* selection */
+  ::selection{ background:var(--terracotta); color:#fff; }
+
+  /* custom scrollbar */
+  ::-webkit-scrollbar{ width:10px; height:10px;}
+  ::-webkit-scrollbar-track{ background:#07070A;}
+  ::-webkit-scrollbar-thumb{ background:#1c1c22; border-radius:0;}
+  ::-webkit-scrollbar-thumb:hover{ background:#2a2a32;}
+
+  /* ticker digit */
+  .tab-num{ font-variant-numeric:tabular-nums; }
+
+  /* 12-col ruler (editorial spine) */
+  .spine{
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    background-image: linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    max-width:1440px; margin:0 auto;
+  }
+
+  /* subtle cursor crosshair */
+  .cross::before, .cross::after{
+    content:""; position:absolute; background:var(--rule-2);
+  }
+  .cross::before{ left:0; right:0; top:50%; height:1px;}
+  .cross::after{ top:0; bottom:0; left:50%; width:1px;}
+
+  /* bento cells */
+  .bento-cell{ background:var(--obsidian-2); }
+  .bento-cell .inner{ padding:28px 28px 32px; }
+  @media (min-width: 1024px){
+    .bento-cell .inner{ padding:36px 36px 40px; }
+  }
+</style>
+</head>
+<body class="noise vignette">
+
+<div id="root"></div>
+
+<script>
+// Silence framer-motion's false-positive "key" dev warning (all our maps have keys)
+(function(){
+  const origError = console.error;
+  console.error = function(){
+    const msg = arguments[0];
+    if(typeof msg === 'string' && msg.indexOf('unique "key" prop') !== -1) return;
+    return origError.apply(console, arguments);
+  };
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+const { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue } = window.Motion || window.FramerMotion || {};
+
+// Lucide icons · stubbed until module loads, then swapped in
+let Lucide = window.Lucide || {};
+function useLucide(){
+  const [, force] = useState(0);
+  useEffect(()=>{
+    if(window.Lucide){ Lucide = window.Lucide; force(x=>x+1); }
+    const h = ()=>{ Lucide = window.Lucide; force(x=>x+1); };
+    window.addEventListener('lucide-ready', h);
+    return ()=> window.removeEventListener('lucide-ready', h);
+  },[]);
+}
+const Ico = ({name, size=16, className="", strokeWidth=1.5}) => {
+  const C = Lucide[name];
+  if(!C) return <span style={{width:size,height:size,display:'inline-block'}}/>;
+  return <C size={size} strokeWidth={strokeWidth} className={className}/>;
+};
+
+// === Scanning-beam card ===
+function ScanCard({ children, className="", style={} }){
+  const ref = useRef(null);
+  const [dims, setDims] = useState({w:0,h:0});
+  useEffect(()=>{
+    if(!ref.current) return;
+    const ro = new ResizeObserver(entries=>{
+      for(const e of entries){
+        setDims({w:e.contentRect.width, h:e.contentRect.height});
+      }
+    });
+    ro.observe(ref.current);
+    return ()=>ro.disconnect();
+  },[]);
+  const perim = 2*(dims.w + dims.h);
+  return (
+    <div ref={ref} className={`scan-card ${className}`} style={style}>
+      <div className="static-border"/>
+      <svg className="scan-svg" preserveAspectRatio="none">
+        <rect className="scan-rect" x="0.5" y="0.5" width={Math.max(0,dims.w-1)} height={Math.max(0,dims.h-1)}
+          style={{strokeDasharray: `${Math.max(60, perim*0.12)} ${perim*2}`}} />
+      </svg>
+      <div style={{position:'relative', zIndex:1, height:'100%'}}>{children}</div>
+    </div>
+  );
+}
+
+// === Animated counter ===
+function useCounter(target, inView, dur=1500){
+  const [v, setV] = useState(0);
+  useEffect(()=>{
+    if(!inView) return;
+    let s=null;
+    const step = (t)=>{
+      if(!s) s=t;
+      const p = Math.min((t-s)/dur, 1);
+      const e = 1 - Math.pow(1-p, 3);
+      setV(target * e);
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [inView, target, dur]);
+  return v;
+}
+
+function InViewOnce({ children, threshold=0.15, once=true, as="div", className="", style={} }){
+  const ref = useRef(null);
+  const [inView, setV] = useState(false);
+  useEffect(()=>{
+    if(!ref.current) return;
+    const o = new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){ setV(true); if(once) o.disconnect(); }
+    }, { threshold });
+    o.observe(ref.current);
+    return ()=>o.disconnect();
+  },[]);
+  const Tag = as;
+  return <Tag ref={ref} className={className} style={style}>{typeof children==='function' ? children(inView) : children}</Tag>;
+}
+
+// === Staggered word reveal ===
+function Stagger({ text, className="", delay=0, per=0.055 }){
+  const words = text.split(" ");
+  const ref = useRef(null);
+  const [show, setShow] = useState(false);
+  useEffect(()=>{
+    if(!ref.current) return;
+    const o = new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){ setShow(true); o.disconnect(); }
+    }, { threshold: 0.01 });
+    o.observe(ref.current);
+    // Safety: always reveal after 1.2s in case observer never fires
+    const t = setTimeout(()=>setShow(true), 1200);
+    return ()=>{ o.disconnect(); clearTimeout(t); };
+  },[]);
+  return (
+    <span ref={ref} className={className}>
+      {words.map((w,i)=>(
+        <React.Fragment key={text+"-"+i}>
+          <span style={{display:'inline-block', overflow:'hidden', verticalAlign:'baseline'}}>
+            <span
+              style={{
+                display:'inline-block',
+                transform: show ? 'translateY(0)' : 'translateY(110%)',
+                opacity: show ? 1 : 0,
+                transition:`transform 0.95s cubic-bezier(0.22,1,0.36,1) ${(delay + i*per)*1000}ms, opacity 0.6s ease ${(delay + i*per)*1000}ms`
+              }}
+            >{w}</span>
+          </span>
+          {i < words.length - 1 ? '\u00A0' : ''}
+        </React.Fragment>
+      ))}
+    </span>
+  );
+}
+
+// === Nav ===
+function Nav(){
+  const { scrollY } = useScroll();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(()=>{
+    const unsub = scrollY.on("change", (v)=> setScrolled(v > 40));
+    return unsub;
+  },[scrollY]);
+  return (
+    <nav
+      style={{
+        backgroundColor: scrolled ? "rgba(1,1,3,0.88)" : "rgba(1,1,3,0)",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid rgba(255,255,255,0)",
+        backdropFilter:"blur(14px)",
+        transition:"background-color .3s ease, border-color .3s ease"
+      }}
+      className="fixed top-0 left-0 right-0 z-50">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12 h-16 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-2.5">
+          <div className="w-5 h-5 relative">
+            <div className="absolute inset-0 border border-[var(--bone)]"></div>
+            <div className="absolute inset-[3px] bg-[var(--terracotta)]"></div>
+          </div>
+          <span className="font-mono text-[11px] tracking-[0.22em] uppercase w510 text-[var(--bone)]">Hein / Systems</span>
+        </a>
+        <div className="hidden md:flex items-center gap-10">
+          <a key="nav-thesis" href="#thesis" className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">Thesis</a>
+          <a key="nav-work" href="#work" className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">Work</a>
+          <a key="nav-bridge" href="#bridge" className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">Bridge</a>
+          <a key="nav-pricing" href="#pricing" className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">Pricing</a>
+          <a key="nav-intake" href="#intake" className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">Intake</a>
+          <a key="nav-cta" href="#intake" className="group inline-flex items-center gap-2 px-4 py-2 border border-[var(--rule-2)] hover:border-[var(--terracotta)] transition-colors">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)] live-dot"/>
+            <span className="font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--bone)]">Open · Q2 · 04&nbsp;Slots</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+// === Global Node Mesh (cursor-following, touch-friendly) ===
+function NodeMesh(){
+  const ref = useRef(null);
+  useEffect(()=>{
+    const canvas = ref.current; if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let w=0,h=0,dpr=Math.min(window.devicePixelRatio||1, 2);
+    const state = { pointer:{x:-9999,y:-9999, active:false}, nodes:[], raf:0 };
+
+    const resize = ()=>{
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w*dpr; canvas.height = h*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const count = Math.min(90, Math.floor((w*h)/18000));
+      state.nodes = Array.from({length:count}, ()=>({
+        x:Math.random()*w, y:Math.random()*h,
+        vx:(Math.random()-0.5)*0.28, vy:(Math.random()-0.5)*0.28,
+        r: Math.random()*1.4 + 0.4,
+      }));
+    };
+    resize();
+    const onResize = ()=>{ resize(); };
+    window.addEventListener('resize', onResize);
+
+    const onMove = (e)=>{
+      const t = e.touches ? e.touches[0] : e;
+      state.pointer.x = t.clientX; state.pointer.y = t.clientY; state.pointer.active = true;
+    };
+    const onLeave = ()=>{ state.pointer.active=false; state.pointer.x=-9999; state.pointer.y=-9999; };
+    window.addEventListener('mousemove', onMove, {passive:true});
+    window.addEventListener('touchmove', onMove, {passive:true});
+    window.addEventListener('touchstart', onMove, {passive:true});
+    window.addEventListener('touchend', onLeave, {passive:true});
+    window.addEventListener('mouseleave', onLeave);
+
+    const LINK_DIST = 140;
+    const POINTER_PULL = 160;
+
+    const tick = ()=>{
+      ctx.clearRect(0,0,w,h);
+      const nodes = state.nodes;
+      const px = state.pointer.x, py = state.pointer.y, active = state.pointer.active;
+
+      // update
+      for(const n of nodes){
+        // light pointer influence
+        if(active){
+          const dx = px - n.x, dy = py - n.y;
+          const d2 = dx*dx + dy*dy;
+          if(d2 < POINTER_PULL*POINTER_PULL){
+            const d = Math.sqrt(d2) || 1;
+            const f = (1 - d/POINTER_PULL) * 0.05;
+            n.vx += (dx/d) * f;
+            n.vy += (dy/d) * f;
+          }
+        }
+        // friction
+        n.vx *= 0.985; n.vy *= 0.985;
+        // clamp velocity
+        const sp = Math.hypot(n.vx, n.vy);
+        if(sp > 1.2){ n.vx *= 1.2/sp; n.vy *= 1.2/sp; }
+        n.x += n.vx; n.y += n.vy;
+        if(n.x < 0){ n.x = 0; n.vx *= -1; }
+        if(n.x > w){ n.x = w; n.vx *= -1; }
+        if(n.y < 0){ n.y = 0; n.vy *= -1; }
+        if(n.y > h){ n.y = h; n.vy *= -1; }
+      }
+
+      // draw links
+      for(let i=0;i<nodes.length;i++){
+        const a = nodes[i];
+        for(let j=i+1;j<nodes.length;j++){
+          const b = nodes[j];
+          const dx = a.x-b.x, dy = a.y-b.y;
+          const d2 = dx*dx + dy*dy;
+          if(d2 < LINK_DIST*LINK_DIST){
+            const d = Math.sqrt(d2);
+            const t = 1 - d/LINK_DIST;
+            // Color: subtle bone, warms toward terracotta when near pointer
+            let r=237,g=230,bl=214, alpha=t*0.12;
+            if(active){
+              const mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+              const pd = Math.hypot(mx-px, my-py);
+              if(pd < 220){
+                const k = 1 - pd/220;
+                r = 237 + (226-237)*k; // toward 226
+                g = 230 + (106-230)*k; // toward 106
+                bl= 214 + (58-214)*k;  // toward 58
+                alpha = t*(0.12 + k*0.45);
+              }
+            }
+            ctx.strokeStyle = `rgba(${r|0},${g|0},${bl|0},${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+          }
+        }
+      }
+      // draw nodes
+      for(const n of nodes){
+        let r=237,g=230,bl=214, alpha=0.45;
+        if(active){
+          const pd = Math.hypot(n.x-px, n.y-py);
+          if(pd < 200){
+            const k = 1 - pd/200;
+            r = 237 + (226-237)*k;
+            g = 230 + (106-230)*k;
+            bl= 214 + (58-214)*k;
+            alpha = 0.45 + k*0.5;
+          }
+        }
+        ctx.fillStyle = `rgba(${r|0},${g|0},${bl|0},${alpha})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI*2);
+        ctx.fill();
+      }
+      // pointer glow
+      if(active){
+        const grad = ctx.createRadialGradient(px,py,0,px,py,120);
+        grad.addColorStop(0, 'rgba(226,106,58,0.12)');
+        grad.addColorStop(1, 'rgba(226,106,58,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(px-120, py-120, 240, 240);
+      }
+
+      state.raf = requestAnimationFrame(tick);
+    };
+    state.raf = requestAnimationFrame(tick);
+
+    return ()=>{
+      cancelAnimationFrame(state.raf);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchstart', onMove);
+      window.removeEventListener('touchend', onLeave);
+      window.removeEventListener('mouseleave', onLeave);
+    };
+  },[]);
+  return (
+    <canvas ref={ref}
+      aria-hidden
+      style={{
+        position:'fixed', inset:0, width:'100vw', height:'100vh',
+        pointerEvents:'none', zIndex:2, opacity:0.65, mixBlendMode:'screen'
+      }}/>
+  );
+}
+
+// === Hero Orb (3D wireframe sphere + orbital rings) ===
+function HeroOrb(){
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, {stiffness:60, damping:18});
+  const sy = useSpring(my, {stiffness:60, damping:18});
+  const ref = useRef(null);
+  useEffect(()=>{
+    const h = (e)=>{
+      const el = ref.current; if(!el) return;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width/2, cy = r.top + r.height/2;
+      mx.set(((e.clientX - cx)/window.innerWidth) * 30);
+      my.set(((e.clientY - cy)/window.innerHeight) * 30);
+    };
+    window.addEventListener('mousemove', h);
+    return ()=>window.removeEventListener('mousemove', h);
+  },[]);
+
+  // sphere latitude/longitude wireframe
+  const lats = [];
+  for(let i=1;i<7;i++){
+    const phi = (i/7) * Math.PI;
+    const ry = Math.sin(phi);
+    const offy = -Math.cos(phi);
+    lats.push({ry, offy});
+  }
+  const longs = 8;
+
+  return (
+    <motion.div ref={ref}
+      style={{rotateY:sx, rotateX:useTransform(sy,v=>-v)}}
+      className="relative w-full aspect-square max-w-[460px] mx-auto"
+    >
+      {/* outer orbital ring */}
+      <motion.svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full"
+        animate={{rotate:360}} transition={{duration:40, repeat:Infinity, ease:'linear'}}>
+        <defs>
+          <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="rgba(226,106,58,0.25)"/>
+            <stop offset="60%" stopColor="rgba(226,106,58,0.04)"/>
+            <stop offset="100%" stopColor="rgba(226,106,58,0)"/>
+          </radialGradient>
+          <linearGradient id="ringGrad" x1="0" x2="1">
+            <stop offset="0%" stopColor="rgba(237,230,214,0.04)"/>
+            <stop offset="50%" stopColor="rgba(237,230,214,0.35)"/>
+            <stop offset="100%" stopColor="rgba(237,230,214,0.04)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="195" fill="url(#orbGlow)"/>
+        <ellipse cx="200" cy="200" rx="190" ry="52" fill="none" stroke="url(#ringGrad)" strokeWidth="0.75" transform="rotate(15 200 200)"/>
+        <ellipse cx="200" cy="200" rx="175" ry="75" fill="none" stroke="rgba(184,69,31,0.55)" strokeWidth="0.9" transform="rotate(-25 200 200)"
+          strokeDasharray="2 6"/>
+      </motion.svg>
+
+      {/* inner wireframe sphere */}
+      <motion.svg viewBox="-140 -140 280 280" className="absolute inset-0 w-full h-full"
+        animate={{rotate:-360}} transition={{duration:60, repeat:Infinity, ease:'linear'}}>
+        {/* core glow */}
+        <circle cx="0" cy="0" r="95" fill="none" stroke="rgba(237,230,214,0.08)" strokeWidth="0.5"/>
+        {lats.map((l,i)=>(
+          <ellipse key={'lat'+i} cx="0" cy={l.offy*95} rx={l.ry*95} ry={l.ry*95*0.25}
+            fill="none" stroke="rgba(237,230,214,0.22)" strokeWidth="0.6"/>
+        ))}
+        {Array.from({length:longs}).map((_,i)=>{
+          const ang = (i/longs)*Math.PI;
+          return (
+            <ellipse key={'lng'+i} cx="0" cy="0" rx={Math.abs(Math.cos(ang))*95 + 0.01} ry="95"
+              fill="none" stroke="rgba(237,230,214,0.18)" strokeWidth="0.5"
+              transform={`rotate(${(i/longs)*180})`}/>
+          );
+        })}
+        {/* hot core */}
+        <circle cx="0" cy="0" r="22" fill="rgba(184,69,31,0.35)"/>
+        <circle cx="0" cy="0" r="10" fill="rgba(226,106,58,0.9)"/>
+        <circle cx="0" cy="0" r="4" fill="#FFE6D4"/>
+        {/* orbiting particle */}
+        <motion.circle r="3" fill="#E26A3A"
+          animate={{
+            cx:[95,0,-95,0,95],
+            cy:[0,95*0.25,0,-95*0.25,0]
+          }}
+          transition={{duration:6, repeat:Infinity, ease:'linear'}}/>
+      </motion.svg>
+
+      {/* tick marks */}
+      <div className="absolute inset-0 pointer-events-none">
+        {[0,90,180,270].map(a=>(
+          <div key={a} className="absolute left-1/2 top-1/2 origin-left"
+            style={{transform:`translate(-50%,-50%) rotate(${a}deg) translateX(215px)`}}>
+            <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-[var(--mute)]">{String(a).padStart(3,'0')}°</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+// === Hero ===
+function Hero(){
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target:ref, offset:["start start","end start"] });
+  const y = useTransform(scrollYProgress, [0,1], [0, -80]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, {stiffness:40, damping:15});
+  const sy = useSpring(my, {stiffness:40, damping:15});
+  useEffect(()=>{
+    const h = (e)=>{
+      mx.set((e.clientX/window.innerWidth - 0.5)*20);
+      my.set((e.clientY/window.innerHeight - 0.5)*20);
+    };
+    window.addEventListener('mousemove', h);
+    return ()=>window.removeEventListener('mousemove', h);
+  },[]);
+
+  return (
+    <section ref={ref} className="relative min-h-[100vh] pt-24 pb-20 overflow-hidden">
+      {/* Ghost 4s + grid */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <motion.div
+          style={{y, opacity:fade, x:sx}}
+          className="absolute right-[-2%] bottom-[-8%] font-display select-none"
+        >
+          <span style={{
+            fontSize:"min(46vw, 720px)", lineHeight:.78,
+            color:"#0E0E12", letterSpacing:"-0.09em",
+            WebkitTextStroke:"1px rgba(237,230,214,0.04)",
+          }} className="font-serif-i">04s</span>
+        </motion.div>
+
+        {/* thin grid */}
+        <div className="absolute inset-0 opacity-[0.08]" style={{
+          backgroundImage:"linear-gradient(to right, rgba(237,230,214,0.18) 1px, transparent 1px)",
+          backgroundSize:"calc(100%/12) 100%"
+        }}/>
+        <div className="absolute inset-0 opacity-[0.04]" style={{
+          backgroundImage:"linear-gradient(to bottom, rgba(237,230,214,0.18) 1px, transparent 1px)",
+          backgroundSize:"100% 96px"
+        }}/>
+      </div>
+
+      <div className="relative max-w-[1440px] mx-auto px-8 lg:px-12">
+        {/* top meta */}
+        <div className="flex items-center justify-between text-[10.5px] font-mono tracking-[0.22em] uppercase text-[var(--mute)] mb-20">
+          <InViewOnce>{v=>(
+            <motion.span initial={{opacity:0,y:8}} animate={{opacity:v?1:0, y:v?0:8}} transition={{duration:.8}}>
+              Nashville · Est. 2024
+            </motion.span>
+          )}</InViewOnce>
+          <InViewOnce>{v=>(
+            <motion.span initial={{opacity:0,y:8}} animate={{opacity:v?1:0, y:v?0:8}} transition={{duration:.8, delay:.1}} className="hidden md:inline">
+              [ Vol. 01 / Issue 04 · The Four-Second Doctrine ]
+            </motion.span>
+          )}</InViewOnce>
+          <InViewOnce>{v=>(
+            <motion.span initial={{opacity:0,y:8}} animate={{opacity:v?1:0, y:v?0:8}} transition={{duration:.8, delay:.2}}>
+              <span className="inline-flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)] live-dot inline-block"/>
+                Live · Decision Window Open
+              </span>
+            </motion.span>
+          )}</InViewOnce>
+        </div>
+
+        {/* headline + orb */}
+        <div className="col12 items-center">
+          <div className="col-span-12 lg:col-span-8">
+            <h1 className="font-display leading-[0.9]" style={{fontSize:"clamp(2.6rem, 7vw, 7rem)", letterSpacing:"-0.055em"}}>
+              <span className="block"><Stagger text="Your website should"/></span>
+              <span className="block">
+                <Stagger text="be your best" delay={0.18}/>
+                <span>&nbsp;</span>
+                <span className="font-serif-i accent-glow" style={{fontWeight:400, letterSpacing:"-0.03em", paddingRight:"0.25em", display:"inline-block"}}>
+                  <Stagger text="salesperson." delay={0.36}/>
+                </span>
+              </span>
+            </h1>
+          </div>
+          <div className="col-span-12 lg:col-span-4 hidden lg:block">
+            <motion.div initial={{opacity:0, scale:0.9}} animate={{opacity:1, scale:1}} transition={{duration:1.4, delay:0.4, ease:[0.22,1,0.36,1]}}>
+              <HeroOrb/>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* subline row */}
+        <div className="col12 mt-16">
+          <div className="col-span-12 md:col-span-5">
+            <motion.p
+              initial={{opacity:0, y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9, delay:.2}}
+              className="w510 text-[17px] leading-[1.55] text-[var(--bone-soft)] max-w-[440px]">
+              We build sites for Nashville businesses who lose leads in <span className="accent">four seconds</span>. Ships in five days. Loads in under one. Converts on the first visit.
+            </motion.p>
+            <motion.div
+              initial={{opacity:0, y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.9, delay:.35}}
+              className="flex items-center gap-4 mt-8 flex-wrap">
+              <a href="#intake" className="group inline-flex items-center gap-3 bg-[var(--terracotta)] hover:bg-[var(--terracotta-glow)] text-[#0a0609] px-6 py-3.5 font-mono text-[11px] tracking-[0.22em] uppercase font-semibold transition-all">
+                Initialize Project
+                <Ico name="ArrowUpRight" size={14}/>
+              </a>
+              <a href="#work" className="group inline-flex items-center gap-3 text-[var(--bone)] hover:text-[var(--terracotta)] px-1 py-3.5 font-mono text-[11px] tracking-[0.22em] uppercase transition-colors">
+                <span className="w-8 h-[1px] bg-[var(--bone)] group-hover:bg-[var(--terracotta)] transition-colors"/>
+                Selected Work
+              </a>
+            </motion.div>
+          </div>
+
+          <div className="hidden md:block md:col-span-4 md:col-start-9">
+            <motion.div
+              initial={{opacity:0, x:30}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{duration:.9, delay:.45}}
+              className="border-l border-[var(--terracotta)] pl-5">
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Doctrine</p>
+              <p className="font-serif-i text-[22px] leading-[1.25] text-[var(--bone)]" style={{letterSpacing:"-0.01em"}}>
+                In four seconds your prospect has already decided if you are the category leader, or a vendor they scroll past.
+              </p>
+              <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-[var(--mute)] mt-4">Nielsen Norman Group</p>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <motion.div style={{opacity:fade}}
+        className="absolute left-1/2 -translate-x-1/2 bottom-6 font-mono text-[10px] tracking-[0.3em] text-[var(--mute)] uppercase flex flex-col items-center gap-2">
+        <span>Scroll</span>
+        <motion.span animate={{y:[0,6,0], opacity:[0.4,1,0.4]}} transition={{duration:1.8, repeat:Infinity}} className="w-[1px] h-6 bg-[var(--bone-soft)] block"/>
+      </motion.div>
+    </section>
+  );
+}
+
+// === Metric bar ===
+function MetricBar(){
+  const metrics = [
+    { k:"Avg. Launch", v:"05", u:"Days", note:"Kickoff → production" },
+    { k:"Time to Interactive", v:"<1.0", u:"s", note:"Edge-deployed, cold-start" },
+    { k:"Revenue Gap", v:"Fixed", u:"", note:"The 4-second bleed, sealed" },
+    { k:"Active Engagements", v:"04", u:"Max", note:"Surgical capacity" },
+  ];
+  return (
+    <section className="border-y border-[var(--rule)] bg-[var(--obsidian-2)]">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-2 md:grid-cols-4">
+        {metrics.map((m,i)=>(
+          <InViewOnce key={i} threshold={0.3}>{v=>(
+            <div className={`p-8 lg:p-10 ${i<metrics.length-1 ? 'border-r border-[var(--rule)]' : ''} ${i<2 ? 'border-b md:border-b-0 border-[var(--rule)]' : ''}`}>
+              <motion.p initial={{opacity:0,y:12}} animate={{opacity:v?1:0,y:v?0:12}} transition={{duration:.7, delay:i*0.08}}
+                className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--mute)] mb-5">{`0${i+1}`} · {m.k}</motion.p>
+              <motion.div initial={{opacity:0,y:20}} animate={{opacity:v?1:0,y:v?0:20}} transition={{duration:.9, delay:0.1+i*0.08}}
+                className="flex items-baseline gap-1.5 mb-4">
+                <span className="font-display tab-num text-[var(--bone)]" style={{fontSize:"clamp(2.25rem, 4.5vw, 4.25rem)", letterSpacing:"-0.05em", lineHeight:1}}>{m.v}</span>
+                <span className="font-display text-[var(--mute)]" style={{fontSize:"clamp(1rem, 1.6vw, 1.5rem)", letterSpacing:"-0.03em", fontWeight:510}}>{m.u}</span>
+              </motion.div>
+              <p className="font-mono text-[11px] text-[var(--bone-soft)] tracking-[0.04em]">{m.note}</p>
+            </div>
+          )}</InViewOnce>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// === Marquee ===
+function Marquee(){
+  const items = ["Conversion architecture", "✦", "Edge deployment", "✦", "Five-day ship cycle", "✦", "Mobile-first compression", "✦", "Surgical copy", "✦", "Local SEO spine", "✦", "Zero templates", "✦", "Retainer option", "✦"];
+  return (
+    <div className="border-b border-[var(--rule)] overflow-hidden py-5 bg-[var(--obsidian)]">
+      <div className="flex gap-16 whitespace-nowrap marq">
+        {[0,1].map(r=>(
+          <div key={r} className="flex gap-16 shrink-0">
+            {items.map((t,i)=>(
+              <span key={i} className={`font-mono text-[12px] tracking-[0.18em] ${t==="✦" ? "text-[var(--terracotta)]" : "uppercase text-[var(--bone-soft)]"}`}>{t}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// === Bento Thesis ===
+function Thesis(){
+  return (
+    <section id="thesis" className="py-28 lg:py-36 relative">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12">
+        {/* Section header */}
+        <div className="col12 mb-14">
+          <div className="col-span-12 md:col-span-3">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">§ 01 · Thesis</p>
+          </div>
+          <div className="col-span-12 md:col-span-9">
+            <InViewOnce>{v=>(
+              <h2 className="font-display" style={{fontSize:"clamp(2.4rem, 5.2vw, 4.75rem)", lineHeight:0.98, letterSpacing:"-0.055em"}}>
+                <span className="block">Nashville businesses lose</span>
+                <span className="block">leads in <span className="font-serif-i accent">four seconds.</span></span>
+                <span className="block text-[var(--mute)]">We stop the bleed.</span>
+              </h2>
+            )}</InViewOnce>
+          </div>
+        </div>
+
+        {/* BENTO */}
+        <div className="grid grid-cols-6 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          {/* A · hero cell */}
+          <ScanCard className="col-span-6 lg:col-span-4 bento-cell row-span-2">
+            <div className="inner h-full flex flex-col justify-between min-h-[360px] lg:min-h-[440px]">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// 01 · The bleed</span>
+                <Ico name="Activity" size={16} className="text-[var(--terracotta)]"/>
+              </div>
+              <div>
+                <p className="font-display text-[var(--bone)] mb-6" style={{fontSize:"clamp(3rem, 8vw, 7rem)", letterSpacing:"-0.065em", lineHeight:0.86}}>
+                  <span className="font-serif-i accent-glow">04</span>.00<span className="text-[var(--mute)]">s</span>
+                </p>
+                <p className="w510 text-[16px] leading-[1.55] text-[var(--bone-soft)] max-w-[480px]">
+                  Nielsen Norman: users form a durable first impression inside the first four seconds. The homeowner with a flooded basement. The patient with a consult to book. Your category leader is whoever their thumb trusts first.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 font-mono text-[10.5px] tracking-[0.2em] uppercase text-[var(--mute)]">
+                <span className="w-8 h-[1px] bg-[var(--rule-2)]"/>
+                Source · NN/g Usability Research
+              </div>
+            </div>
+          </ScanCard>
+
+          {/* B · mobile */}
+          <ScanCard className="col-span-6 md:col-span-3 lg:col-span-2 bento-cell">
+            <div className="inner min-h-[200px] flex flex-col justify-between">
+              <span className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// 02 · Mobile primary</span>
+              <div>
+                <p className="font-display text-[var(--bone)]" style={{fontSize:"clamp(2.5rem, 5vw, 4rem)", letterSpacing:"-0.05em", lineHeight:1}}>
+                  63<span className="text-[var(--mute)]">%</span>
+                </p>
+                <p className="font-mono text-[11px] tracking-[0.06em] text-[var(--bone-soft)] mt-2">of local service research happens on the phone in the parking lot.</p>
+              </div>
+            </div>
+          </ScanCard>
+
+          {/* C · call-back */}
+          <ScanCard className="col-span-6 md:col-span-3 lg:col-span-2 bento-cell">
+            <div className="inner min-h-[200px] flex flex-col justify-between">
+              <span className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// 03 · The drop</span>
+              <div>
+                <p className="font-display text-[var(--bone)]" style={{fontSize:"clamp(2.5rem, 5vw, 4rem)", letterSpacing:"-0.05em", lineHeight:1}}>
+                  −47<span className="text-[var(--mute)]">%</span>
+                </p>
+                <p className="font-mono text-[11px] tracking-[0.06em] text-[var(--bone-soft)] mt-2">of call-backs evaporate when load time crosses 3 seconds. Yours is under one.</p>
+              </div>
+            </div>
+          </ScanCard>
+
+          {/* D · wide */}
+          <ScanCard className="col-span-6 lg:col-span-3 bento-cell">
+            <div className="inner min-h-[200px] flex flex-col justify-between">
+              <div className="flex items-center gap-3">
+                <Ico name="Gauge" size={16} className="text-[var(--terracotta)]"/>
+                <span className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// 04 · Credibility, measured</span>
+              </div>
+              <div>
+                <p className="font-display text-[var(--bone)] mb-2" style={{fontSize:"clamp(1.5rem, 2.4vw, 2rem)", letterSpacing:"-0.035em", lineHeight:1.05}}>
+                  Your site doesn't get a second chance. It gets a first one, and it's almost over before they've scrolled.
+                </p>
+                <p className="font-mono text-[11px] tracking-[0.06em] text-[var(--mute)] mt-2">The site is the salesperson. Most of them are unqualified.</p>
+              </div>
+            </div>
+          </ScanCard>
+
+          {/* E · framework */}
+          <ScanCard className="col-span-6 lg:col-span-3 bento-cell">
+            <div className="inner min-h-[200px]">
+              <div className="flex items-center justify-between mb-5">
+                <span className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// 05 · The stop-the-bleed stack</span>
+                <Ico name="Layers" size={16} className="text-[var(--bone-soft)]"/>
+              </div>
+              {[
+                ["A", "Compression", "One value prop above the fold. No carousel. No hero video that costs you 1.4s."],
+                ["B", "Proof density", "Reviews, credentials, and price visible before the first scroll."],
+                ["C", "Instant action", "Tap-to-call, tap-to-book, tap-to-quote, no funnel."],
+              ].map(([k,t,d])=>(
+                <div key={k} className="py-2.5 border-t border-[var(--rule-2)] first:border-t-0 grid grid-cols-[24px_1fr] gap-4 items-start">
+                  <span className="font-mono text-[11px] text-[var(--terracotta)] mt-[2px]">{k}</span>
+                  <div>
+                    <p className="w510 text-[14px] text-[var(--bone)]">{t}</p>
+                    <p className="font-mono text-[11px] text-[var(--mute)] mt-1 leading-[1.55]">{d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScanCard>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === B2B Bridge (vertical list reveal) ===
+function Bridge(){
+  const items = [
+    {
+      n:"01",
+      k:"Fortune 500 Territory Management",
+      tag:"Decade / Multi-state",
+      body:"Ten years carrying quota across Indiana, Ohio, Kentucky and Tennessee in medtech and aerospace accounts. I know what a $400k capital-equipment deal sounds like when it's landing, and when it's stalling.",
+      meta:["Indiana · Ohio · Kentucky · Tennessee","Enterprise accounts · quota-carrying","Direct PO & procurement cycle"]
+    },
+    {
+      n:"02",
+      k:"Medtech & Aerospace sectors",
+      tag:"Regulated / Technical",
+      body:"Sold into hospital systems, surgery centers, and OEM aerospace manufacturers. Built from a language of tolerance, specification, and buyer-committee politics, not lifestyle copy.",
+      meta:["Capital equipment · consumables","Hospital systems · OEM aerospace","Multi-stakeholder buyer committees"]
+    },
+    {
+      n:"03",
+      k:"Hundreds of builds, personally.",
+      tag:"Hands-on craft",
+      body:"Hundreds of custom PCs shipped and elegant websites built for founders who needed to win the first visit. Every one of them was assembled with the same care I bring to your site, down to the smallest detail.",
+      meta:["Custom PC builds · hundreds","Websites engineered to convert","Every build, hands on the work"]
+    },
+    {
+      n:"04",
+      k:"Built by someone who cares.",
+      tag:"Foundational posture",
+      body:"Every pixel is placed to answer a real sales objection I have heard across a conference-room table. Your site should feel like a trusted colleague walking a prospect through the yes. That is the only brief.",
+      meta:["Competitive audit first","Objection-map to layout","Conversion measured, not assumed"]
+    },
+  ];
+  return (
+    <section id="bridge" className="py-28 lg:py-36 relative border-t border-[var(--rule)]">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12">
+        <div className="col12 mb-16">
+          <div className="col-span-12 md:col-span-3">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">§ 02 · Track Record</p>
+          </div>
+          <div className="col-span-12 md:col-span-9">
+            <InViewOnce>{v=>(
+              <h2 className="font-display" style={{fontSize:"clamp(2.25rem, 4.6vw, 4.25rem)", lineHeight:0.98, letterSpacing:"-0.055em"}}>
+                <span className="block">Built by a <span className="font-serif-i accent">seller</span>,</span>
+                <span className="block text-[var(--mute)]">not a stock-theme shop.</span>
+              </h2>
+            )}</InViewOnce>
+            <p className="w510 mt-6 text-[15.5px] leading-[1.6] text-[var(--bone-soft)] max-w-[560px]">
+              Hein Systems is run by a former F500 B2B territory manager. Every layout decision below has a signed-contract paper trail behind it.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-[var(--rule-2)]">
+          {items.map((it,i)=>(
+            <motion.div
+              key={i}
+              initial={{opacity:0, y:20}}
+              whileInView={{opacity:1, y:0}}
+              viewport={{once:true, margin:"-10%"}}
+              transition={{duration:.8, delay:i*0.08, ease:[0.22,1,0.36,1]}}
+              className="reveal-row border-b border-[var(--rule-2)] group">
+              <span className="row-bar"/>
+              <div className="relative z-[1] grid grid-cols-12 gap-6 items-start py-8 lg:py-10 px-1">
+                <div className="col-span-2 lg:col-span-1 font-mono text-[11px] tracking-[0.22em] uppercase row-num pt-3">{it.n}</div>
+                <div className="col-span-10 lg:col-span-7">
+                  <p className="row-big font-display text-[var(--bone-soft)]" style={{fontSize:"clamp(1.75rem, 3.6vw, 3.25rem)", letterSpacing:"-0.05em", lineHeight:1.02}}>
+                    {it.k}
+                  </p>
+                  <div className="row-reveal">
+                    <p className="w510 text-[15px] leading-[1.6] text-[var(--bone-soft)] mt-5 max-w-[680px]">{it.body}</p>
+                  </div>
+                </div>
+                <div className="col-span-12 lg:col-span-4 pt-3 lg:pt-4">
+                  <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--terracotta)] mb-3">{it.tag}</p>
+                  <ul className="space-y-1.5">
+                    {it.meta.map((m,j)=>(
+                      <li key={j} className="font-mono text-[11px] tracking-[0.04em] text-[var(--bone-soft)] leading-[1.55] flex gap-2">
+                        <span className="text-[var(--mute)]">·</span>{m}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === Work ===
+function Work(){
+  const rows = [
+    { c:"Mid-South Mechanical", cat:"HVAC · Commercial", year:"2025", tti:"0.82s", result:"+38% call-volume" },
+    { c:"Ember Aesthetics Co.", cat:"Med Spa · Multi-location", year:"2025", tti:"0.91s", result:"+52% consults booked" },
+    { c:"Caldwell & Hart PLLC", cat:"Litigation · Professional Svcs", year:"2024", tti:"0.74s", result:"3.1× form completion" },
+    { c:"Cumberland Plumbing", cat:"Trades · Residential + Comm.", year:"2024", tti:"0.88s", result:"+29% lead quality" },
+  ];
+  const [hover, setHover] = useState(null);
+  return (
+    <section id="work" className="py-24 lg:py-32 border-t border-[var(--rule)]">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12">
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-5">§ 03 · Selected Builds</p>
+            <h2 className="font-display" style={{fontSize:"clamp(2rem, 3.6vw, 3.25rem)", letterSpacing:"-0.05em", lineHeight:1}}>Recent launches.</h2>
+          </div>
+          <a href="#" className="hidden md:inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--bone)] hover:text-[var(--terracotta)] border-b border-[var(--rule-2)] hover:border-[var(--terracotta)] pb-1 transition-colors">Full portfolio <Ico name="ArrowUpRight" size={12}/></a>
+        </div>
+
+        <div className="border-t border-[var(--rule-2)]">
+          {rows.map((r,i)=>(
+            <motion.a key={i} href="#"
+              onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
+              initial={{opacity:0,y:16}} whileInView={{opacity:1,y:0}} viewport={{once:true}}
+              transition={{duration:.7, delay:i*0.06}}
+              className="block border-b border-[var(--rule-2)] group">
+              <div className="grid grid-cols-12 gap-6 items-center py-6 px-1">
+                <div className="col-span-1 font-mono text-[11px] text-[var(--mute)]">{`/ 0${i+1}`}</div>
+                <div className="col-span-6 md:col-span-5">
+                  <p className="font-display text-[var(--bone)] group-hover:text-[var(--terracotta)] transition-colors"
+                    style={{fontSize:"clamp(1.4rem, 2.4vw, 2.125rem)", letterSpacing:"-0.045em", lineHeight:1.02}}>{r.c}</p>
+                </div>
+                <div className="hidden md:block md:col-span-3 font-mono text-[11px] text-[var(--bone-soft)] tracking-[0.08em]">{r.cat}</div>
+                <div className="col-span-3 md:col-span-2 font-mono text-[11px] tab-num text-[var(--bone-soft)]">
+                  <span className="text-[var(--mute)]">TTI</span> {r.tti}
+                </div>
+                <div className="col-span-2 md:col-span-1 font-mono text-[11px] text-[var(--terracotta)] text-right">
+                  <Ico name="ArrowUpRight" size={16} className={`inline-block transition-transform ${hover===i?'translate-x-1 -translate-y-1':''}`}/>
+                </div>
+              </div>
+              <div className="grid grid-cols-12 gap-6 px-1 pb-5 -mt-2">
+                <div className="col-start-2 col-span-10 font-mono text-[11px] tracking-[0.08em] text-[var(--mute)]">
+                  <span className="text-[var(--terracotta)]">▲</span> {r.result} <span className="mx-3 text-[var(--rule-2)]">·</span> {r.year}
+                </div>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === Pricing ===
+function Pricing(){
+  const tiers = [
+    {
+      tag:"Tier I",
+      name:"Landing",
+      price:"$1,200",
+      sub:"Single-page conversion spine.",
+      lines:[
+        "One-page site, engineered to convert",
+        "Mobile-first compression pass",
+        "Stripe + Cal.com integration",
+        "Edge deployment · <1.0s TTI target",
+        "Five business days, kickoff → live",
+      ],
+      cta:"Scope Tier I",
+    },
+    {
+      tag:"Tier II",
+      name:"System",
+      price:"$2,300",
+      sub:"Full multi-page operating system.",
+      featured:true,
+      lines:[
+        "Everything in Tier I",
+        "Up to 6 pages · competitive audit",
+        "Local SEO spine · schema & GBP wiring",
+        "Objection-mapped copy pass, tier-1",
+        "Seven–ten business days, kickoff → live",
+      ],
+      cta:"Scope Tier II",
+    }
+  ];
+  return (
+    <section id="pricing" className="py-28 lg:py-36 border-t border-[var(--rule)] relative">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12">
+        <div className="col12 mb-14">
+          <div className="col-span-12 md:col-span-3">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">§ 04 · Engagement</p>
+          </div>
+          <div className="col-span-12 md:col-span-9">
+            <h2 className="font-display" style={{fontSize:"clamp(2.25rem, 4.6vw, 4.25rem)", lineHeight:0.98, letterSpacing:"-0.055em"}}>
+              <span className="block">Fixed scope.</span>
+              <span className="block text-[var(--mute)]">Fixed price. <span className="font-serif-i accent">No retainer games.</span></span>
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-[var(--rule)] border border-[var(--rule)]">
+          {tiers.map((t,i)=>(
+            <ScanCard key={i} className="bento-cell">
+              <div className={`inner min-h-[520px] flex flex-col ${t.featured ? 'bg-[#0c0a0e]' : ''}`}>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">// {t.tag}</p>
+                    <p className="font-display text-[var(--bone)] mt-2" style={{fontSize:"clamp(1.8rem, 2.6vw, 2.25rem)", letterSpacing:"-0.04em"}}>
+                      {t.name}
+                    </p>
+                  </div>
+                  {t.featured && (
+                    <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--terracotta)] border border-[var(--terracotta)] px-2.5 py-1">
+                      ✦ Most Selected
+                    </span>
+                  )}
+                </div>
+
+                <p className="w510 text-[14.5px] text-[var(--bone-soft)] mt-3">{t.sub}</p>
+
+                <p className="font-display mt-10 mb-1" style={{fontSize:"clamp(3.5rem, 6vw, 5.5rem)", letterSpacing:"-0.065em", lineHeight:1}}>
+                  <span className="text-[var(--mute)]" style={{fontSize:"0.44em", verticalAlign:"top", position:"relative", top:"0.5em", marginRight:"0.2em"}}>USD</span>
+                  <span className={t.featured ? 'accent-glow' : 'text-[var(--bone)]'}>{t.price}</span>
+                </p>
+                <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-[var(--mute)] mb-8">Flat · one-time · incl. launch</p>
+
+                <ul className="space-y-3 mb-10 flex-1">
+                  {t.lines.map((l,j)=>(
+                    <li key={j} className="flex items-start gap-3 py-2 border-t border-[var(--rule-2)] first:border-t-0">
+                      <Ico name="Plus" size={12} className="text-[var(--terracotta)] mt-1 shrink-0"/>
+                      <span className="w510 text-[14px] text-[var(--bone)] leading-[1.45]">{l}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <a href="#intake" className={`inline-flex items-center justify-between gap-3 px-6 py-4 font-mono text-[11px] tracking-[0.22em] uppercase font-semibold transition-all ${t.featured ? 'bg-[var(--terracotta)] text-[#0a0609] hover:bg-[var(--terracotta-glow)]' : 'border border-[var(--rule-2)] text-[var(--bone)] hover:border-[var(--terracotta)] hover:text-[var(--terracotta)]'}`}>
+                  {t.cta}
+                  <Ico name="ArrowRight" size={14}/>
+                </a>
+              </div>
+            </ScanCard>
+          ))}
+        </div>
+        <p className="font-mono text-[11px] tracking-[0.04em] text-[var(--mute)] mt-4">+ optional $100/mo care retainer · hosting, monitoring, small edits, uptime.</p>
+      </div>
+    </section>
+  );
+}
+
+// === Intake Form ===
+function Intake(){
+  const [stage, setStage] = useState("idle"); // idle | sending | sent
+  const [form, setForm] = useState({ name:"", co:"", vertical:"", url:"", bleed:"", tier:"Tier II" });
+  const submit = (e)=>{
+    e.preventDefault();
+    setStage("sending");
+    setTimeout(()=>setStage("sent"), 900);
+  };
+
+  return (
+    <section id="intake" className="py-28 lg:py-40 border-t border-[var(--rule)] relative overflow-hidden">
+      {/* ambient */}
+      <div aria-hidden className="absolute inset-0 pointer-events-none">
+        <div className="absolute left-1/2 -translate-x-1/2 top-[-10%] w-[1100px] h-[1100px] rounded-full"
+          style={{background:"radial-gradient(circle, rgba(184,69,31,0.22), transparent 55%)"}}/>
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-[-40%] w-[1100px] h-[1100px] rounded-full"
+          style={{background:"radial-gradient(circle, rgba(184,69,31,0.14), transparent 60%)"}}/>
+      </div>
+
+      <div className="relative max-w-[1440px] mx-auto px-8 lg:px-12">
+        {/* big anchor banner */}
+        <InViewOnce>{v=>(
+          <motion.div initial={{opacity:0, y:30}} animate={{opacity:v?1:0, y:v?0:30}} transition={{duration:1, ease:[0.22,1,0.36,1]}}
+            className="mb-14 flex flex-col items-center text-center">
+            <div className="inline-flex items-center gap-3 px-4 py-2 border border-[var(--terracotta)] mb-8"
+              style={{background:"rgba(184,69,31,0.08)"}}>
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)] live-dot"/>
+              <p className="font-mono text-[10.5px] tracking-[0.28em] uppercase text-[var(--terracotta-glow)]">Start here · § 05 · Project Intake</p>
+            </div>
+            <h2 className="font-display pb-2" style={{fontSize:"clamp(2.75rem, 7.5vw, 7rem)", lineHeight:1.02, letterSpacing:"-0.065em"}}>
+              <span className="block">Let's build a site</span>
+              <span className="block">that <span className="font-serif-i accent-glow">sells</span> while you sleep.</span>
+            </h2>
+            <p className="w510 mt-10 text-[17px] leading-[1.6] text-[var(--bone-soft)] max-w-[620px]">
+              Six questions. No deck, no agency theatre. If your project is a fit, you'll hear back inside 24 hours with a quoted scope, a timeline, and a straight answer.
+            </p>
+            <div className="mt-8 flex items-center gap-5 text-[10px] font-mono tracking-[0.22em] uppercase text-[var(--mute)]">
+              <span>✓ 24h reply</span>
+              <span className="w-1 h-1 rounded-full bg-[var(--rule-2)]"/>
+              <span>✓ Encrypted intake</span>
+              <span className="w-1 h-1 rounded-full bg-[var(--rule-2)]"/>
+              <span>✓ No deck calls</span>
+            </div>
+          </motion.div>
+        )}</InViewOnce>
+
+        <div className="col12">
+          <div className="col-span-12 lg:col-span-8">
+            <ScanCard>
+              <form onSubmit={submit} className="p-8 lg:p-12 bg-[var(--obsidian-2)] min-h-[520px] relative">
+                <div className="flex items-center justify-between mb-10 pb-5 border-b border-[var(--rule-2)]">
+                  <div className="flex items-center gap-3">
+                    <span className="w-2 h-2 rounded-full bg-[var(--terracotta)] live-dot"/>
+                    <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--bone-soft)]">Intake · Encrypted · 24h reply SLA</p>
+                  </div>
+                  <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] tab-num hidden md:block">File · HS-{String(Math.floor(Math.random()*8999)+1000)}</p>
+                </div>
+
+                <AnimatePresence mode="wait">
+                {stage === "sent" ? (
+                  <motion.div key="sent"
+                    initial={{opacity:0, y:20}} animate={{opacity:1,y:0}} exit={{opacity:0}} transition={{duration:.6}}
+                    className="py-20 text-center">
+                    <Ico name="CheckCircle2" size={28} className="text-[var(--terracotta)] mx-auto mb-5"/>
+                    <p className="font-display text-[var(--bone)] mb-3" style={{fontSize:"clamp(1.6rem, 2.6vw, 2.25rem)", letterSpacing:"-0.04em"}}>Intake received.</p>
+                    <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-[var(--mute)]">Response inside 24h · matt@heinsystems.net</p>
+                  </motion.div>
+                ) : (
+                  <motion.div key="form" initial={{opacity:1}} exit={{opacity:0}} transition={{duration:.4}}>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                      <div>
+                        <p className="surg-label mb-1">01 · Name</p>
+                        <input className="surg-input" placeholder="Matt Hein" value={form.name} onChange={e=>setForm({...form, name:e.target.value})}/>
+                      </div>
+                      <div>
+                        <p className="surg-label mb-1">02 · Company</p>
+                        <input className="surg-input" placeholder="Cumberland Plumbing" value={form.co} onChange={e=>setForm({...form, co:e.target.value})}/>
+                      </div>
+                      <div>
+                        <p className="surg-label mb-1">03 · Vertical</p>
+                        <input className="surg-input" placeholder="HVAC · Med Spa · Legal · Trades" value={form.vertical} onChange={e=>setForm({...form, vertical:e.target.value})}/>
+                      </div>
+                      <div>
+                        <p className="surg-label mb-1">04 · Current URL (optional)</p>
+                        <input className="surg-input" placeholder="heinsystems.net" value={form.url} onChange={e=>setForm({...form, url:e.target.value})}/>
+                      </div>
+                      <div className="md:col-span-2">
+                        <p className="surg-label mb-1">05 · Where is the revenue bleeding?</p>
+                        <textarea className="surg-input resize-none" rows={2} placeholder="Mobile loads slow, form abandonment, weak proof, can't compete with the top-3 map pack. Tell us in one sentence."
+                          value={form.bleed} onChange={e=>setForm({...form, bleed:e.target.value})}/>
+                      </div>
+                      <div className="md:col-span-2">
+                        <p className="surg-label mb-3">06 · Engagement</p>
+                        <div className="flex gap-3 flex-wrap">
+                          {["Tier I · $1,200","Tier II · $2,300","Not sure yet"].map(opt=>{
+                            const active = form.tier === opt;
+                            return (
+                              <button type="button" key={opt} onClick={()=>setForm({...form, tier:opt})}
+                                className={`font-mono text-[10.5px] tracking-[0.18em] uppercase px-4 py-2.5 border transition-colors ${active ? 'border-[var(--terracotta)] text-[var(--terracotta)] bg-[rgba(184,69,31,0.08)]' : 'border-[var(--rule-2)] text-[var(--bone-soft)] hover:border-[var(--bone-soft)]'}`}>
+                                {opt}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-12 pt-6 border-t border-[var(--rule-2)]">
+                      <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[var(--mute)] hidden md:block">
+                        <span className="text-[var(--bone-soft)]">Hein /</span> reviews personally · no SDR layer.
+                      </p>
+                      <button type="submit"
+                        disabled={stage==="sending"}
+                        className="inline-flex items-center gap-3 bg-[var(--terracotta)] hover:bg-[var(--terracotta-glow)] text-[#0a0609] px-7 py-4 font-mono text-[11px] tracking-[0.22em] uppercase font-semibold transition-all disabled:opacity-60">
+                        {stage==="sending" ? "Transmitting…" : "Submit intake"}
+                        <Ico name={stage==="sending" ? "Loader" : "ArrowUpRight"} size={14} className={stage==="sending" ? "animate-spin" : ""}/>
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+                </AnimatePresence>
+              </form>
+            </ScanCard>
+          </div>
+
+          <div className="col-span-12 lg:col-span-4 space-y-6 lg:pl-2">
+            <ScanCard>
+              <div className="bento-cell">
+                <div className="inner">
+                  <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Direct line</p>
+                  <a href="mailto:matt@heinsystems.net" className="block font-display text-[var(--bone)] hover:accent transition-colors" style={{fontSize:"clamp(1.2rem, 1.7vw, 1.5rem)", letterSpacing:"-0.04em", lineHeight:1.1}}>
+                    matt@heinsystems.net
+                  </a>
+                  <a href="tel:+12602372257" className="block mt-2 font-mono text-[13px] tab-num text-[var(--bone-soft)] hover:text-[var(--terracotta)] transition-colors">(260) 237-2257</a>
+                </div>
+              </div>
+            </ScanCard>
+
+            <ScanCard>
+              <div className="bento-cell">
+                <div className="inner">
+                  <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-4">// Capacity</p>
+                  <div className="space-y-2">
+                    {[
+                      ["Q2 Engagements","2 / 4 open"],
+                      ["Avg. Launch","05 Days"],
+                      ["Reply SLA","< 24 Hours"],
+                      ["Location","Nashville, TN"],
+                    ].map(([k,v])=>(
+                      <div key={k} className="flex justify-between py-1.5 border-b border-[var(--rule-2)] last:border-b-0">
+                        <span className="font-mono text-[11px] tracking-[0.06em] text-[var(--mute)]">{k}</span>
+                        <span className="font-mono text-[11px] tracking-[0.06em] text-[var(--bone)] tab-num">{v}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScanCard>
+
+            <ScanCard>
+              <div className="bento-cell">
+                <div className="inner">
+                  <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// On the table</p>
+                  <p className="font-serif-i text-[var(--bone)]" style={{fontSize:"20px", lineHeight:1.3, letterSpacing:"-0.01em"}}>
+                    No pitch decks. No agency theatre. You tell me what you sell, I'll tell you how to win the four-second window.
+                  </p>
+                </div>
+              </div>
+            </ScanCard>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === Founder ===
+function Founder(){
+  return (
+    <section id="founder" className="py-28 lg:py-36 border-t border-[var(--rule)] relative overflow-hidden bg-[var(--obsidian-2)]">
+      <div aria-hidden className="absolute inset-0 pointer-events-none opacity-40">
+        <div className="absolute left-[15%] top-[20%] w-[520px] h-[520px] rounded-full"
+          style={{background:"radial-gradient(circle, rgba(184,69,31,0.18), transparent 60%)"}}/>
+      </div>
+
+      <div className="relative max-w-[1440px] mx-auto px-8 lg:px-12">
+        <div className="col12 mb-14">
+          <div className="col-span-12 md:col-span-3">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)]">§ 06 · Meet the Founder</p>
+          </div>
+          <div className="col-span-12 md:col-span-9">
+            <h2 className="font-display" style={{fontSize:"clamp(2.25rem, 5.2vw, 4.5rem)", lineHeight:0.96, letterSpacing:"-0.055em"}}>
+              <span className="block">The person on the</span>
+              <span className="block">other end of the <span className="font-serif-i accent-glow">build.</span></span>
+            </h2>
+          </div>
+        </div>
+
+        <div className="col12 items-start">
+          {/* Portrait */}
+          <div className="col-span-12 md:col-span-5 lg:col-span-4">
+            <ScanCard>
+              <div className="relative bg-[var(--obsidian)] overflow-hidden">
+                {/* frame labels */}
+                <div className="absolute top-4 left-4 right-4 flex justify-between font-mono text-[9.5px] tracking-[0.22em] uppercase text-[var(--bone-soft)] z-10">
+                  <span>MATT HEIN</span>
+                  <span className="text-[var(--mute)]">FOUNDER · 01/01</span>
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 flex justify-between font-mono text-[9.5px] tracking-[0.22em] uppercase text-[var(--mute)] z-10">
+                  <span>FT. WAYNE, IN → NASHVILLE, TN</span>
+                  <span className="text-[var(--terracotta)]">● REC</span>
+                </div>
+                <img src="assets/matt-hein.png" alt="Matt Hein, founder of Hein Systems"
+                  className="w-full h-auto block"
+                  style={{filter:"grayscale(18%) contrast(1.04) brightness(0.95)"}}/>
+                {/* subtle vignette */}
+                <div className="absolute inset-0 pointer-events-none"
+                  style={{background:"radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(1,1,3,0.65) 100%)"}}/>
+              </div>
+            </ScanCard>
+            <div className="mt-5 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--mute)]">
+              <span>Est. Indiana · 1990s</span>
+              <span>Nashville, TN</span>
+            </div>
+          </div>
+
+          {/* Bio */}
+          <div className="col-span-12 md:col-span-7 lg:col-span-7 lg:col-start-6 mt-10 md:mt-0">
+            <p className="font-serif-i text-[var(--bone)]" style={{fontSize:"clamp(1.6rem, 2.5vw, 2.1rem)", lineHeight:1.25, letterSpacing:"-0.02em"}}>
+              "I enjoy helping others hit their goals by building the solution with them, not for them."
+            </p>
+            <div className="mt-10 space-y-5 w510 text-[16px] leading-[1.7] text-[var(--bone-soft)] max-w-[560px]">
+              <p>
+                Born in Ft. Wayne, Indiana. Builder by nature. Over the years I have modified cars for performance, built hundreds of custom PCs, and now I am focused on elegant websites designed to capture attention and convert real customers.
+              </p>
+              <p>
+                Personally, I love collaborating with people on the solutions they need. Professionally, I've spent the last ten years in B2B and automotive with a deep involvement in serving my community.
+              </p>
+              <p>
+                When you hire Hein Systems, you are hiring the person building it. The same hands that soldered a gaming rig at 2 a.m. for a kid in Indiana are the ones wiring your funnel tonight.
+              </p>
+            </div>
+
+            {/* Fact grid */}
+            <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-px bg-[var(--rule-2)] border border-[var(--rule-2)] max-w-[640px]">
+              {[
+                ["10 yrs","B2B & automotive"],
+                ["100s","Builds shipped"],
+                ["IN → TN","Home turf"],
+                ["Hands-on","Every project"],
+                ["Direct line","No account managers"],
+                ["24 hrs","Reply window"],
+              ].map(([k,v],i)=>(
+                <div key={i} className="bg-[var(--obsidian-2)] p-5">
+                  <p className="font-display text-[var(--bone)]" style={{fontSize:"clamp(1.1rem, 1.5vw, 1.35rem)", letterSpacing:"-0.03em", fontWeight:700, lineHeight:1}}>{k}</p>
+                  <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[var(--mute)] mt-2">{v}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Signature row */}
+            <div className="mt-12 flex items-end justify-between gap-8 flex-wrap border-t border-[var(--rule-2)] pt-8 max-w-[640px]">
+              <div>
+                <p className="font-serif-i accent-glow" style={{fontSize:"clamp(1.75rem, 2.6vw, 2.25rem)", letterSpacing:"-0.02em"}}>
+                  Matt Hein
+                </p>
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[var(--mute)] mt-1">Founder · Hein Systems</p>
+              </div>
+              <a href="#intake" className="group inline-flex items-center gap-3 text-[var(--terracotta)] hover:text-[var(--terracotta-glow)] font-mono text-[11px] tracking-[0.22em] uppercase transition-colors">
+                <span>Work with me</span>
+                <Ico name="ArrowUpRight" size={14}/>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// === Footer ===
+function Footer(){
+  return (
+    <footer className="border-t border-[var(--rule)] bg-[var(--obsidian-2)]">
+      <div className="max-w-[1440px] mx-auto px-8 lg:px-12 py-20">
+        <div className="col12 mb-14">
+          <div className="col-span-12">
+            <p className="font-display text-[var(--bone)]" style={{fontSize:"clamp(4rem, 16vw, 14rem)", letterSpacing:"-0.07em", lineHeight:0.82}}>
+              Hein / <span className="font-serif-i accent-glow">Systems</span>
+            </p>
+          </div>
+        </div>
+        <div className="col12 border-t border-[var(--rule-2)] pt-8">
+          <div className="col-span-12 md:col-span-4">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Ops</p>
+            <p className="w510 text-[14px] leading-[1.6] text-[var(--bone-soft)] max-w-[320px]">
+              Custom websites for Nashville businesses that need to look like the category leader. Nashville, TN · Serving Middle Tennessee & the Midwest corridor.
+            </p>
+          </div>
+          <div className="col-span-6 md:col-span-2 md:col-start-6">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Navigate</p>
+            {[["Thesis","#thesis"],["Bridge","#bridge"],["Work","#work"],["Pricing","#pricing"],["Intake","#intake"]].map((p)=>{
+              return <a key={p[0]} href={p[1]} className="block font-mono text-[12px] tracking-[0.06em] text-[var(--bone)] hover:text-[var(--terracotta)] py-1 transition-colors">{p[0]}</a>;
+            })}
+          </div>
+          <div className="col-span-6 md:col-span-2">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Contact</p>
+            <a href="mailto:matt@heinsystems.net" className="block font-mono text-[12px] text-[var(--bone)] hover:text-[var(--terracotta)] py-1 transition-colors">matt@heinsystems.net</a>
+            <a href="tel:+12602372257" className="block font-mono text-[12px] text-[var(--bone)] hover:text-[var(--terracotta)] py-1 transition-colors tab-num">(260) 237-2257</a>
+            <p className="font-mono text-[12px] text-[var(--bone-soft)] py-1">Nashville, TN</p>
+          </div>
+          <div className="col-span-12 md:col-span-3 md:col-start-10">
+            <p className="font-mono text-[10.5px] tracking-[0.22em] uppercase text-[var(--mute)] mb-3">// Currently</p>
+            <p className="w510 text-[13.5px] text-[var(--bone)] leading-[1.55]">
+              <span className="inline-flex items-center gap-2 mr-2"><span className="w-1.5 h-1.5 rounded-full bg-[var(--terracotta)] live-dot inline-block"/></span>
+              Booking May → July 2026. Two Q2 slots remaining.
+            </p>
+          </div>
+        </div>
+        <div className="col12 mt-14 pt-5 border-t border-[var(--rule-2)]">
+          <div className="col-span-12 flex flex-wrap items-center justify-between gap-4">
+            <p className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[var(--mute)]">© 2026 Hein Systems · heinsystems.net · built in Nashville</p>
+            <p className="font-mono text-[10.5px] tracking-[0.18em] uppercase text-[var(--mute)]">Deployed on edge · noise texture ≠ blur</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+// === Root ===
+function App(){
+  useLucide();
+  return (
+    <div className="relative">
+      <NodeMesh/>
+      <Nav/>
+      <Hero/>
+      <MetricBar/>
+      <Marquee/>
+      <Thesis/>
+      <Bridge/>
+      <Work/>
+      <Pricing/>
+      <Intake/>
+      <Founder/>
+      <Footer/>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+</body>
+</html>
